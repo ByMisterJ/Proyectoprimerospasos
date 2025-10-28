@@ -36,7 +36,7 @@ class MainActivity : AppCompatActivity() {
                 textViewStudent.text = "El alumno elegido es:\n\n$alumnoAleatorio"
                 alumnosRestantes.remove(alumnoAleatorio)
             } else {
-                textViewStudent.text = "🎉 Todos los alumnos han sido seleccionados.\nSe reinicia la lista."
+                textViewStudent.text = "Todos los alumnos han sido seleccionados.\n Pulsa otra vez para reiniciar la lista."
                 alumnosRestantes.addAll(alumnosOriginal)
             }
         }
