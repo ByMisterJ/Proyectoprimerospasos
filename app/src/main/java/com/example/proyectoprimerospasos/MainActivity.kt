@@ -10,7 +10,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var buttonRandom: Button
 
     // Lista de alumnos
-    private val alumnos = listOf(
+    private val alumnosOriginal = listOf(
         "UNAI ALIAGA ",
         "JOSE ARANDA ",
         "CARLOS BARRERA ",
@@ -20,6 +20,9 @@ class MainActivity : AppCompatActivity() {
         "CARLOS BERMUDEZ "
     )
 
+    // Lista mutable para ir quitando los que ya han salido
+    private val alumnosRestantes = alumnosOriginal.toMutableList()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -28,8 +31,14 @@ class MainActivity : AppCompatActivity() {
         buttonRandom = findViewById(R.id.buttonRandom)
 
         buttonRandom.setOnClickListener {
-            val alumnoAleatorio = alumnos.random()
-            textViewStudent.text = "El alumno elegido es:\n\n$alumnoAleatorio"
+            if (alumnosRestantes.isNotEmpty()) {
+                val alumnoAleatorio = alumnosRestantes.random()
+                textViewStudent.text = "El alumno elegido es:\n\n$alumnoAleatorio"
+                alumnosRestantes.remove(alumnoAleatorio)
+            } else {
+                textViewStudent.text = "🎉 Todos los alumnos han sido seleccionados.\nSe reinicia la lista."
+                alumnosRestantes.addAll(alumnosOriginal)
+            }
         }
     }
 }
